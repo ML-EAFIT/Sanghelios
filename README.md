@@ -26,7 +26,9 @@ its promotional flyer, and displays it on the map.
 
 [![Live Demo](https://img.shields.io/badge/🌐_Try_the_demo-live-BF1212?style=for-the-badge)](https://main.jero98772.page/sanghelios/)
 &nbsp;
+[![Interactive Report](https://img.shields.io/badge/Interactive_Report-VIEW-007EC6?style=for-the-badge&logo=chartdotjs&logoColor=white)](https://josgarciave.github.io/Sanghelios/reports/reporte_final.html)
 [![YouTube Presentation](https://img.shields.io/badge/Watch_the_presentation-YouTube-1F2937?style=for-the-badge&logo=youtube&logoColor=FF0000)](https://www.youtube.com/watch?v=7mOG2cgMJ0c)
+
 
 </div>
 
