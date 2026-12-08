@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanghelios · About</title>
+
+<!-- Idioma ES / EN: se carga primero para traducir la página mientras se arma -->
+<script src="static/js/i18n-en.js"></script>
+<script src="static/js/i18n.js"></script>
+
+<!-- Tipografía -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="static/img/favicon.svg">
+
+<!-- Librerías (CDN) -->
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+
+<!-- Estilos base y por vista -->
+<link rel="stylesheet" href="static/css/base.css">
+<link rel="stylesheet" href="static/css/inicio.css">
+<link rel="stylesheet" href="static/css/dashboard.css">
+<link rel="stylesheet" href="static/css/mapa.css">
+<link rel="stylesheet" href="static/css/campana.css">
+<link rel="stylesheet" href="static/css/about.css">
+<link rel="stylesheet" href="static/css/screener.css" >
+<link rel="stylesheet" href="static/css/image_generation.css" >
+
+
+<style>
+  .hub { position: relative; max-width: 1060px; margin: 0 auto; padding: 76px 24px 90px; text-align: center; }
+  .hub::before {
+    content: ""; position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
+    width: 680px; height: 380px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(191,18,18,.07), transparent 70%);
+    pointer-events: none;
+  }
+  .hub .logo-word { justify-content: center; position: relative; }
+  .hub-tag { color: #57514a; font-size: 1.16rem; line-height: 1.65; max-width: 56ch; margin: 18px auto 0; }
+  .hub-tag b { color: #201810; }
+
+  .hub-label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace; text-transform: uppercase;
+    letter-spacing: 0.18em; font-size: 11.5px; color: #BF1212; margin: 60px 0 26px;
+  }
+  .hub-label::before, .hub-label::after { content: "—"; margin: 0 12px; color: #e0d5d5; }
+
+  /* ── Accesos ── */
+  .hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .hub-card {
+    position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 12px;
+    padding: 34px 32px; border: 1px solid #e9e3d8; border-radius: 20px; background: #fff; color: inherit;
+    text-decoration: none; overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .hub-card, .hub-card * { text-decoration: none; }
+  .hub-card::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 4px; background: #BF1212;
+    transform: scaleY(0); transform-origin: top; transition: transform .2s ease;
+  }
+  .hub-card:hover { transform: translateY(-5px); box-shadow: 0 26px 50px -30px rgba(0,0,0,.4); border-color: #e0b9b9; }
+  .hub-card:hover::before { transform: scaleY(1); }
+  .hub-ico {
+    width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg, #FBE7E7, #F6D3D3);
+    display: flex; align-items: center; justify-content: center; transition: transform .2s ease;
+  }
+  .hub-card:hover .hub-ico { transform: scale(1.06) rotate(-3deg); }
+  .hub-card h3 { margin: 10px 0 0; font-size: 1.5rem; color: #1a1714; letter-spacing: -0.01em; }
+  .hub-card p { margin: 0; color: #6a635b; font-size: .98rem; line-height: 1.55; }
+  .hub-go {
+    margin-top: 12px; display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: .9rem;
+    color: #BF1212; background: #FBECEC; padding: 9px 16px; border-radius: 999px;
+    transition: gap .18s ease, background .18s ease, color .18s ease;
+  }
+  .hub-card:hover .hub-go { gap: 12px; background: #BF1212; color: #fff; }
+
+  /* ── Equipo ── */
+  .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  /* Daniel va a la derecha (última posición de la fila) */
+  .team-grid .tm-card:nth-child(2) { order: 5; }
+  .tm-card {
+    background: #fff; border: 1px solid #e9e3d8; border-radius: 20px; padding: 30px 18px 26px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .tm-card:hover { transform: translateY(-5px); box-shadow: 0 24px 46px -30px rgba(0,0,0,.4); border-color: #e0b9b9; }
+  .tm-avatar {
+    position: relative;
+    width: 108px; height: 108px; border-radius: 50%; margin-bottom: 14px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 700; font-size: 1.5rem; color: #fff;
+    box-shadow: 0 12px 26px -12px rgba(191,18,18,.5), inset 0 0 0 3px rgba(255,255,255,.6);
+    transition: transform .2s ease;
+  }
+  .tm-card:hover .tm-avatar { transform: scale(1.06) rotate(-2deg); }
+  .tm-avatar img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 22%;
+    background: radial-gradient(circle at 50% 35%, #FDEDE9, #F6D9D3);
+    transform: scale(1.28); transform-origin: center 30%;
+  }
+  .tm-a1 { background: linear-gradient(135deg, #BF1212, #7A0C0C); }
+  .tm-a2 { background: linear-gradient(135deg, #E04545, #A11212); }
+  .tm-a3 { background: linear-gradient(135deg, #8E0E0E, #4c0707); }
+  .tm-a4 { background: linear-gradient(135deg, #d97b6c, #b23a2a); }
+  .tm-name { font-size: 1.05rem; font-weight: 800; color: #1a1714; letter-spacing: -0.01em; }
+  .tm-role { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10.5px;
+    letter-spacing: .06em; text-transform: uppercase; color: #BF1212; margin-top: 3px; }
+  .tm-career { font-size: .8rem; color: #6a635b; line-height: 1.45; margin-top: 7px; }
+  .tm-links { display: flex; gap: 8px; margin-top: 11px; }
+  .tm-link { width: 32px; height: 32px; border-radius: 50%; background: #F6EFE4; color: #BF1212;
+    display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+    transition: background .15s ease, color .15s ease, transform .15s ease; }
+  .tm-link:hover { background: #BF1212; color: #fff; transform: translateY(-2px); text-decoration: none; }
+  .tm-link svg { width: 16px; height: 16px; }
+
+  /* ── Datos usados ── */
+  .hub-datos-sub { font-size: .95rem; color: #6a635b; max-width: 52ch; margin: -8px auto 22px; }
+  .datos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .datos-card { display: flex; align-items: flex-start; gap: 12px; text-align: left;
+    background: #fff; border: 1px solid #e9e3d8; border-radius: 16px; padding: 20px 18px;
+    color: inherit; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .datos-card, .datos-card * { text-decoration: none; }
+  .datos-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -28px rgba(0,0,0,.4); border-color: #e0b9b9; }
+  .datos-ico { width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+    background: linear-gradient(135deg, #FBE7E7, #F6D3D3); display: flex; align-items: center;
+    justify-content: center; font-size: 20px; }
+  .datos-nombre { font-size: .98rem; font-weight: 800; color: #1a1714; }
+  .datos-n { display: inline-block; font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: .72rem; font-weight: 600; letter-spacing: .04em; color: #BF1212;
+    background: #FBECEC; border-radius: 999px; padding: 2px 10px; margin-top: 6px; }
+  .datos-desc { font-size: .82rem; color: #6a635b; line-height: 1.5; margin-top: 6px; }
+  .datos-go { margin-left: auto; color: #BF1212; font-weight: 700; flex-shrink: 0; }
+  @media (max-width: 860px) { .datos-grid { grid-template-columns: 1fr; } }
+
+  .hub-foot { margin-top: 64px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: #b0a99e; }
+
+  @media (max-width: 860px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 680px) { .hub { padding-top: 48px; } .hub-grid { grid-template-columns: 1fr; } }
+</style>
+
+<link rel="stylesheet" href="demo.css">
+<script src="demo-shim.js"></script>
+</head>
+<body>
+<div id="demo-banner" role="note">
+  <span data-en="<strong>Static demo.</strong> The full live version is no longer available. This copy shows the dashboard, the map and the team with a snapshot of the data (series up to 13/06/2025). The AI campaign assistant and flyer generation need the server, so run the project locally to use them (<a href='https://github.com/josgarciave/Sanghelios#readme' target='_blank' rel='noopener'>see the README</a>) or read the <a href='../reports/reporte_final.html'>project report</a>."><strong>Demo estática.</strong>
+  La versión completa en vivo ya no está disponible. Esta copia muestra el tablero,
+  el mapa y el equipo con una instantánea de los datos (serie hasta el 13/06/2025).
+  El asistente de campañas con IA y la generación de flyers necesitan el servidor:
+  para usarlos, ejecuta el proyecto en local
+  (<a href='https://github.com/josgarciave/Sanghelios#readme' target='_blank' rel='noopener'>ver README</a>)
+  o lee el <a href="../reports/reporte_final_es.html">reporte del proyecto</a>.</span>
+  <button type="button" aria-label="Cerrar aviso"
+    onclick="this.parentNode.remove()">×</button>
+</div>
+
+
+<!-- ═══ NAV CON PESTAÑAS ═══ -->
+<nav>
+  <a class="nav-logo" onclick="switchView('inicio')" aria-label="Sanghelios">
+    <span class="nav-wordmark">
+      <span class="lw-red">Sang</span>heli
+      <svg class="nav-drop" viewBox="0 0 100 132" fill="none">
+        <path d="M50 10C50 10 86 62 86 90A36 36 0 1 1 14 90C14 62 50 10 50 10Z" stroke="#BF1212" stroke-width="13" stroke-linejoin="round"/>
+        <path d="M59 105A21 21 0 0 0 73 91" stroke="#BF1212" stroke-width="9" stroke-linecap="round"/>
+      </svg>s
+    </span>
+  </a>
+
+  <div class="tabs">
+    <a class="tab-btn active" data-view="inicio" href="index.html">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1.5 5.5L6 1.5L10.5 5.5V10.5H7.5V7.5H4.5V10.5H1.5V5.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      Inicio
+    </a>
+    <a class="tab-btn" data-view="dashboard" href="index.html#dashboard">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="4" height="6" rx="1" stroke="currentColor" stroke-width="1.1"/><rect x="7" y="1" width="4" height="3.5" rx="1" stroke="currentColor" stroke-width="1.1"/><rect x="7" y="6.5" width="4" height="4.5" rx="1" stroke="currentColor" stroke-width="1.1"/><rect x="1" y="9" width="4" height="2" rx="1" stroke="currentColor" stroke-width="1.1"/></svg>
+      Dashboard
+    </a>
+    <a class="tab-btn" data-view="mapa" href="index.html#mapa">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1C7.9 1 9.5 2.5 9.5 4.5C9.5 7 6 11 6 11C6 11 2.5 7 2.5 4.5C2.5 2.5 4.1 1 6 1Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><circle cx="6" cy="4.5" r="1.3" stroke="currentColor" stroke-width="1"/></svg>
+      Mapa 3D
+    </a>
+    <a class="tab-btn" data-view="image_generation" href="image_generation.html">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1.5 5V7C1.5 7 2.5 7.5 4 7.5L8.5 9.5C9 9.7 9.5 9.3 9.5 8.8V3.2C9.5 2.7 9 2.3 8.5 2.5L4 4.5C2.5 4.5 1.5 5 1.5 5Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M10.5 5.2C11 5.5 11 6.5 10.5 6.8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M4 7.8L4.6 10.2C4.7 10.6 5.5 10.7 5.6 10.2L5.2 7.9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+      Campañas
+    </a>
+    <a class="tab-btn" data-view="about" href="about.html">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.1"/><path d="M6 5.5V8.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="6" cy="3.6" r="0.7" fill="currentColor"/></svg>
+      About
+    </a>
+  </div>
+
+  <div class="nav-right">
+    <div class="nav-status">
+      <span class="nav-status-dot"></span>Demo estática
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ CONTENIDO DE LA VISTA ═══ -->
+
+<div class="view active" id="view-about">
+  <div class="hub">
+
+
+    <h1 class="logo-word" style="font-size: clamp(40px, 5.5vw, 64px);">
+      <span class="lw-red">Sang</span><span>heli</span>
+      <svg class="lw-drop" viewBox="0 0 100 132" fill="none">
+        <path d="M50 10C50 10 86 62 86 90A36 36 0 1 1 14 90C14 62 50 10 50 10Z" stroke="#BF1212" stroke-width="11" stroke-linejoin="round"/>
+        <path d="M59 105A21 21 0 0 0 73 91" stroke="#BF1212" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+      <span>s</span>
+    </h1>
+
+    <p class="hub-tag" data-en="<b>Sanghelios</b> forecasts blood shortages at <b>Hospital General de Medellín</b> 14 days ahead and turns that signal into smart donation campaigns.">
+      <b>Sanghelios</b> anticipa la escasez de sangre del <b>Hospital General de Medellín</b> con
+      14 días de anticipación y convierte esa señal en campañas de donación inteligentes.
+    </p>
+
+    <div class="hub-label" data-en="Explore">Accesos</div>
+    <div class="hub-grid">
+
+      <a class="hub-card" href="donation.html">
+        <span class="hub-ico">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3s7 8.5 7 13a7 7 0 1 1-14 0c0-4.5 7-13 7-13Z" stroke="#BF1212" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 14a3 3 0 0 1-2 2.5" stroke="#BF1212" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </span>
+        <h3 data-en="Can I donate blood?">¿Puedo donar sangre?</h3>
+        <p data-en="Find out in a minute if you meet the requirements to donate today and where to do it.">Resuelve en un minuto si cumples los requisitos para donar hoy y dónde hacerlo.</p>
+        <span class="hub-go" data-en="Take the test →">Hacer el test →</span>
+      </a>
+
+      <a class="hub-card" href="../reports/reporte_final_es.html" data-en-href="../reports/reporte_final.html">
+        <span class="hub-ico">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="#BF1212" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3 data-en="Project report">Reporte del proyecto</h3>
+        <p data-en="The whole project in one interactive report: context, data, EDA, the forecasting model and the app.">Todo el proyecto en un reporte interactivo: contexto, datos, EDA, modelo de predicción y la aplicación.</p>
+        <span class="hub-go" data-en="Read the report →">Ver el reporte →</span>
+      </a>
+
+    </div>
+
+    <div class="hub-label" data-en="The team">El equipo</div>
+    <div class="team-grid">
+      <div class="tm-card">
+        <div class="tm-avatar tm-a1">JH<img src="static/img/team/jero.jpeg" alt="Jerónimo Hoyos" onerror="this.remove()"></div>
+        <div class="tm-name">Jerónimo Hoyos</div>
+        <div class="tm-role" data-en="AI Engineer">Ingeniero en IA</div>
+        <div class="tm-career" data-en="Systems and Computer Engineering<br>UNAL · Medellín">Ing. de Sistemas e Informática<br>UNAL · Medellín</div>
+        <div class="tm-links">
+          <a class="tm-link" href="https://www.linkedin.com/in/jeronimo-hoyos-botero/" target="_blank" rel="noopener" aria-label="LinkedIn de Jerónimo" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.02 8h4.96V24H.02zM8.98 8h4.76v2.2h.07c.66-1.25 2.28-2.57 4.7-2.57 5.02 0 5.95 3.3 5.95 7.6V24h-4.96v-7.7c0-1.84-.03-4.2-2.56-4.2-2.56 0-2.95 2-2.95 4.06V24H8.98z"/></svg>
+          </a>
+          <a class="tm-link" href="https://github.com/JeroHoyos" target="_blank" rel="noopener" aria-label="GitHub de Jerónimo" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          </a>
+          <a class="tm-link" href="https://jerohoyos.github.io" target="_blank" rel="noopener" aria-label="Página web de Jerónimo" title="Web personal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="tm-card">
+        <div class="tm-avatar tm-a2">DA<img src="static/img/team/daniel.jpeg" alt="Daniel Arango" onerror="this.remove()"></div>
+        <div class="tm-name">Daniel Arango</div>
+        <div class="tm-role" data-en="Software Engineer">Ingeniero de Software</div>
+        <div class="tm-career" data-en="Systems Engineering<br>EAFIT · Medellín">Ing. de Sistemas<br>EAFIT · Medellín</div>
+        <div class="tm-links">
+          <a class="tm-link" href="https://www.linkedin.com/in/daniel-arango-sohm-352b4822a/" target="_blank" rel="noopener" aria-label="LinkedIn de Daniel" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.02 8h4.96V24H.02zM8.98 8h4.76v2.2h.07c.66-1.25 2.28-2.57 4.7-2.57 5.02 0 5.95 3.3 5.95 7.6V24h-4.96v-7.7c0-1.84-.03-4.2-2.56-4.2-2.56 0-2.95 2-2.95 4.06V24H8.98z"/></svg>
+          </a>
+          <a class="tm-link" href="https://github.com/jero98772" target="_blank" rel="noopener" aria-label="GitHub de Daniel" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="tm-card">
+        <div class="tm-avatar tm-a3">VM<img src="static/img/team/vale.jpeg" alt="Valentina Muñoz" onerror="this.remove()"></div>
+        <div class="tm-name">Valentina Muñoz</div>
+        <div class="tm-role" data-en="Designer">Diseñadora</div>
+        <div class="tm-career" data-en="Administrative Engineering<br>UNAL · Medellín">Ing. Administrativa<br>UNAL · Medellín</div>
+        <div class="tm-links">
+          <a class="tm-link" href="https://github.com/vmunozu3" target="_blank" rel="noopener" aria-label="GitHub de Valentina" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="tm-card">
+        <div class="tm-avatar tm-a4">JG<img src="static/img/team/miguel.png" alt="Jose Miguel García" onerror="this.remove()"></div>
+        <div class="tm-name">Jose Miguel García</div>
+        <div class="tm-role">Data Scientist</div>
+        <div class="tm-career" data-en="Statistics<br>UNAL · Medellín">Estadística<br>UNAL · Medellín</div>
+        <div class="tm-links">
+          <a class="tm-link" href="https://www.linkedin.com/in/josgarciave/" target="_blank" rel="noopener" aria-label="LinkedIn de Jose Miguel" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.02 8h4.96V24H.02zM8.98 8h4.76v2.2h.07c.66-1.25 2.28-2.57 4.7-2.57 5.02 0 5.95 3.3 5.95 7.6V24h-4.96v-7.7c0-1.84-.03-4.2-2.56-4.2-2.56 0-2.95 2-2.95 4.06V24H8.98z"/></svg>
+          </a>
+          <a class="tm-link" href="https://github.com/josgarciave" target="_blank" rel="noopener" aria-label="GitHub de Jose Miguel" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hub-label" data-en="Data used">Datos usados</div>
+    <p class="hub-datos-sub" data-en="All the analysis is built on open data from Hospital General de Medellín, published on datos.gov.co.">Todo el análisis se construye sobre datos abiertos del Hospital General de Medellín publicados en datos.gov.co.</p>
+    <div class="datos-grid">
+      <a class="datos-card" href="https://www.datos.gov.co/Salud-y-Protecci-n-Social/Banco-de-sangre-Hospital-General-de-Medell-n/65is-zhxx/about_data" target="_blank" rel="noopener">
+        <span class="datos-ico">🩸</span>
+        <div>
+          <div class="datos-nombre" data-en="Blood bank · HGM">Banco de sangre — HGM</div>
+          <div class="datos-n" data-en="35,840 records">35.840 registros</div>
+          <div class="datos-desc" data-en="26,107 valid donations (2020 to 2025) after cleaning. The main source for the EDA and the model.">26.107 donaciones válidas (2020–2025) tras la limpieza. Fuente primaria del EDA y del modelo.</div>
+        </div>
+        <span class="datos-go">↗</span>
+      </a>
+      <a class="datos-card" href="https://www.datos.gov.co/Salud-y-Protecci-n-Social/Poblaci-n-atendida-en-el-Hospital-General-de-Medel/xm8g-qeac/about_data" target="_blank" rel="noopener">
+        <span class="datos-ico">🏥</span>
+        <div>
+          <div class="datos-nombre" data-en="Patients served · HGM">Población atendida — HGM</div>
+          <div class="datos-n" data-en="221,203 records">221.203 registros</div>
+          <div class="datos-desc" data-en="Daily hospital admissions: the demand side of the system.">Hospitalizaciones diarias: el componente de demanda del sistema.</div>
+        </div>
+        <span class="datos-go">↗</span>
+      </a>
+      <a class="datos-card" href="https://www.datos.gov.co/Salud-y-Protecci-n-Social/Defunciones-ocurridas-en-en-el-Hospital-General-de/hwwv-mhse/about_data" target="_blank" rel="noopener">
+        <span class="datos-ico">📋</span>
+        <div>
+          <div class="datos-nombre" data-en="Deaths · HGM">Defunciones — HGM</div>
+          <div class="datos-n" data-en="5,094 records">5.094 registros</div>
+          <div class="datos-desc" data-en="Deaths with a blood-related cause, which complete the demand.">Muertes con causa asociada a sangre, que completan la demanda.</div>
+        </div>
+        <span class="datos-go">↗</span>
+      </a>
+    </div>
+
+    <div class="hub-foot" data-en="Sanghelios team · Hospital General de Medellín · 2026">Equipo Sanghelios · Hospital General de Medellín · 2026</div>
+
+  </div>
+</div>
+
+
+<!-- Librerías (CDN) -->
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+<!-- Módulos de la aplicación (el orden importa: config → data → vistas → app) -->
+<script src="static/js/config.js"></script>
+<script src="static/js/data.js"></script>
+<script src="static/js/dashboard.js"></script>
+<script src="static/js/scenario-manager.js"></script>
+<script src="static/js/map.js"></script>
+<script src="static/js/campana.js"></script>
+<script src="static/js/app.js"></script>
+<script src="static/js/questions.js"></script>
+<script src="static/js/screener.js"></script>
+<script src="static/js/image_generation.js"></script>
+
+
+</body>
+</html>

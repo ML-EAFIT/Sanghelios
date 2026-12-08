@@ -18,6 +18,13 @@ jobs:
         with:
           python-version: "3.13"
 
+      # pycairo y manimpango (dependencias de manim) no publican wheels para Linux:
+      # se compilan desde el código fuente y necesitan las cabeceras de cairo y pango.
+      - name: Instalar librerías del sistema (cairo y pango)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libcairo2-dev libpango1.0-dev pkg-config
+
       - name: Instalar dependencias
         run: uv sync --locked
 

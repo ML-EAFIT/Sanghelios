@@ -61,7 +61,7 @@ function campPopupHTML(c) {
     return popupHTML(labels[z.tipo] || 'Punto de emergencia', z.lugar + ' · ' + z.nombre,
       z.capacidad ? z.ocupacion + ' / ' + z.capacidad + ' personas (' + pct + '%)' : '');
   }
-  const f = c.dia.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
+  const f = c.dia.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' });
   const titulo = c.titulo || ('Campaña de donación — ' + z.nombre);
   const flyerImg = c.flyer
     ? '<img class="popup-flyer" src="' + c.flyer + '" alt="Flyer de la campaña" loading="lazy" ' +

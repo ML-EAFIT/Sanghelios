@@ -48,7 +48,7 @@ function refreshDashboard() {
   const n = data.fecha.length;
 
   /* KPI 1-2: stock y autonomía */
-  _set('kpi-stock', stockTotal.toLocaleString('es-CO'));
+  _set('kpi-stock', stockTotal.toLocaleString(LOCALE));
   _set('kpi-autonomia', autonomia.toFixed(1) + 'd');
   if (autonomia < 5)      _badge('kpi-autonomia-badge', 'b-red', '⚠ Bajo el mínimo (5d)');
   else if (autonomia < 8) _badge('kpi-autonomia-badge', 'b-amber', 'Zona de vigilancia');
@@ -136,7 +136,7 @@ function renderDashCamps() {
     const z = (typeof ZONAS !== 'undefined' && ZONAS[c.zonaKey]) || null;
     const nombre = z ? z.nombre : c.zonaKey;
     const est = String(c.estado || 'desplegada').toLowerCase();
-    const f = c.dia.toLocaleDateString('es-CO', { day: 'numeric', month: 'short' });
+    const f = c.dia.toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' });
     return `<div class="dc-row">
       <span class="dc-emoji">🩸</span>
       <div class="dc-main">
@@ -258,7 +258,7 @@ function ixAutonomia(box) {
     const color = dias < 5 ? '#BF1212' : dias < 8 ? '#D97706' : '#16A34A';
     const estado = dias < 5 ? 'alarma' : dias < 8 ? 'vigilancia' : 'saludable';
     box.querySelector('#ixa-txt').innerHTML =
-      `Con <b>${con}</b> unidades/día, las <b>${stockTotal.toLocaleString('es-CO')}</b> vigentes duran ` +
+      `Con <b>${con}</b> unidades/día, las <b>${stockTotal.toLocaleString(LOCALE)}</b> vigentes duran ` +
       `<b style="color:${color}">${dias.toFixed(1)} días</b> (${estado}).`;
   };
   box.querySelector('#ixa-con').addEventListener('input', upd);
@@ -400,7 +400,7 @@ function ixGrafica(box) {
     if (!cur || !dot) return;
     cur.setAttribute('x1', X(i)); cur.setAttribute('x2', X(i)); cur.setAttribute('opacity', '.5');
     dot.setAttribute('cx', X(i)); dot.setAttribute('cy', Y(v)); dot.setAttribute('opacity', '1');
-    const f = esCrisis ? `día ${i + 1}` : fechas[i].toLocaleDateString('es-CO', { day: 'numeric', month: 'short' });
+    const f = esCrisis ? `día ${i + 1}` : fechas[i].toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' });
     const sobre = v > TAU;
     box.querySelector('#ixg-txt').innerHTML =
       `<b>${f}</b> · presión <b>${v.toFixed(1)}</b> → ` +
@@ -501,9 +501,9 @@ function initCharts() {
       data: {
         labels,
         datasets: [
-          { label: 'Demanda (D̄ₜ)', data: lastN(data.demM7),
+          { label: t('Demanda (D̄ₜ)'), data: lastN(data.demM7),
             borderColor: C_DEMANDA, backgroundColor: 'rgba(191,18,18,0.06)', fill: true, ...linea },
-          { label: 'Oferta ×3 (equiv. componentes)',
+          { label: t('Oferta ×3 (equiv. componentes)'),
             data: lastN(data.donM7).map(v => v == null ? null : +(v * 3).toFixed(1)),
             borderColor: C_OFERTA, ...linea },
         ],
@@ -535,9 +535,9 @@ function initCharts() {
         ctx.font = "800 12px 'Inter', sans-serif";
         ctx.textAlign = 'left';
         ctx.fillStyle = 'rgba(191,18,18,0.9)';
-        ctx.fillText('▲ ZONA CRÍTICA', left + 10, yTau - 12);
+        ctx.fillText(t('▲ ZONA CRÍTICA'), left + 10, yTau - 12);
         ctx.fillStyle = 'rgba(22,163,74,0.95)';
-        ctx.fillText('▼ ZONA ESTABLE', left + 10, yTau + 22);
+        ctx.fillText(t('▼ ZONA ESTABLE'), left + 10, yTau + 22);
         ctx.restore();
       },
     };
@@ -547,12 +547,12 @@ function initCharts() {
       data: {
         labels,
         datasets: [
-          { label: 'Presión', data: presion,
+          { label: t('Presión'), data: presion,
             borderColor: C_DEMANDA, borderWidth: 2.5, tension: 0.3,
             pointRadius: radios, pointHoverRadius: 6,
             pointBackgroundColor: C_DEMANDA, pointBorderColor: '#fff', pointBorderWidth: 2,
             fill: { target: { value: TAU }, above: 'rgba(191,18,18,0.32)', below: 'rgba(191,18,18,0.14)' } },
-          { label: 'Umbral de escasez', data: labels.map(() => TAU),
+          { label: t('Umbral de escasez'), data: labels.map(() => TAU),
             borderColor: C_DEMANDA, borderDash: [8, 6], borderWidth: 2, pointRadius: 0 },
         ],
       },
@@ -570,10 +570,10 @@ function initCharts() {
   const elM = document.getElementById('chart-modelo');
   if (elM && data.prob && data.prob.some(v => v != null)) {
     const probPct = lastN(data.prob).map(v => v == null ? null : +(v * 100).toFixed(3));
-    const ds = [{ label: 'P(escasez t+14)', data: probPct,
+    const ds = [{ label: t('P(escasez t+14)'), data: probPct,
       borderColor: C_MODELO, backgroundColor: 'rgba(122,12,12,0.09)', fill: true, ...linea }];
     if (MODEL_THR > 0) {
-      ds.push({ label: 'Corte del modelo', data: labels.map(() => +(MODEL_THR * 100).toFixed(3)),
+      ds.push({ label: t('Corte del modelo'), data: labels.map(() => +(MODEL_THR * 100).toFixed(3)),
         borderColor: C_UMBRAL_MODELO, borderDash: [6, 5], borderWidth: 1.5, pointRadius: 0 });
     }
     chartModelo = new Chart(elM, {

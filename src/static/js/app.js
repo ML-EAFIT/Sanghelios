@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const label = document.getElementById('today-label');
   if (label) {
     const now = new Date();
-    label.textContent = now.toLocaleDateString('es-CO', {
+    label.textContent = now.toLocaleDateString(LOCALE, {
       weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
     });
   }
