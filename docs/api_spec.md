@@ -17,7 +17,8 @@
 | Ruta | Vista |
 |---|---|
 | `/` | Inicio (SPA: `#dashboard`, `#mapa`) |
-| `/sanghelios-informe-eda` | Informe EDA editorial interactivo |
+| `/sanghelios-informe-eda` | Reporte del proyecto, en inglés (contexto, datos, EDA, modelo y aplicación) |
+| `/sanghelios-informe-eda-es` | El mismo reporte en español |
 | `/donation` | Test "¿Puedo donar sangre?" |
 | `/image_generation` | Estudio de campañas (asistente IA + flyers) |
 | `/about` | Equipo y accesos |

@@ -473,6 +473,11 @@
   .hero .pipeline { margin-bottom: 8px; }
   @media (max-width: 1080px) { .verdict-grid.v4, .flow.f4 { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 520px) { .verdict-grid.v4, .flow.f4 { grid-template-columns: 1fr; } }
+
+  .lang-sw { display: inline-flex; flex-shrink: 0; padding: 3px; margin-right: 8px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+  .lang-sw a { font-size: 12px; font-weight: 700; letter-spacing: .05em; line-height: 1; padding: 6px 10px; border-radius: 999px; color: var(--ink-soft); }
+  .lang-sw a:hover { color: var(--blood); text-decoration: none; }
+  .lang-sw a[aria-current] { background: var(--blood); color: #fff; }
 </style>
 </head>
 <body>
@@ -489,6 +494,7 @@
       <a href="#p6">Application</a>
       <a href="#conclusiones">Conclusions</a>
     </div>
+    <div class="lang-sw" role="group" aria-label="Idioma / Language"><a href="reporte_final_es.html" lang="es" hreflang="es">ES</a><a href="#" aria-current="true" lang="en">EN</a></div>
     <a class="back-btn" href="https://github.com/josgarciave/Sanghelios" aria-label="Back to Sanghelios on GitHub"><svg class="gh" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="lbl">Back to Sanghelios</span></a>
   </div>
   <div class="progress" id="progress"></div>
@@ -2265,5 +2271,21 @@ if (window.echarts) {
 })();
 </script>
 
+
+<script>
+/* Selector de idioma: en GitHub Pages cambia reporte_final.html por reporte_final_es.html,
+   en la app cambia /sanghelios-informe-eda por /sanghelios-informe-eda-es. Conserva la sección. */
+(function () {
+  var es = document.documentElement.lang === 'es', p = location.pathname, other;
+  if (/\.html$/.test(p)) other = es ? p.replace(/_es\.html$/, '.html') : p.replace(/(_es)?\.html$/, '_es.html');
+  else other = es ? p.replace(/-es\/?$/, '') : p.replace(/\/?$/, '-es');
+  var link = document.querySelector('.lang-sw a:not([aria-current])');
+  if (!link) return;
+  link.addEventListener('click', function () {
+    link.href = other + location.hash;
+    try { localStorage.setItem('sanghelios-lang', es ? 'en' : 'es'); } catch (e) {}
+  });
+})();
+</script>
 </body>
 </html>

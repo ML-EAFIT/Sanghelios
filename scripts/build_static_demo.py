@@ -45,6 +45,7 @@ APIS = ["serie-diaria", "meta", "campanas", "stock", "flyer-templates"]
 # Reemplazos de rutas, aplicados a HTML, JS, CSS y JSON (en este orden)
 LINKS = [
     ("http://testserver/static/", "static/"),
+    ("http://testserver/sanghelios-informe-eda-es", "../reports/reporte_final_es.html"),
     ("http://testserver/sanghelios-informe-eda", "../reports/reporte_final.html"),
     ("http://testserver/image_generation", "image_generation.html"),
     ("http://testserver/about", "about.html"),
@@ -67,15 +68,24 @@ def rewrite(text: str) -> str:
 
 
 def banner(snapshot: str) -> str:
+    # El texto en inglés va en data-en: la página About lo usa con su selector ES / EN.
+    readme = f"<a href='{REPO_URL}#readme' target='_blank' rel='noopener'>"
+    en = (
+        "<strong>Static demo.</strong> The full live version is no longer available. "
+        "This copy shows the dashboard, the map and the team with a snapshot of the data "
+        f"(series up to {snapshot}). The AI campaign assistant and flyer generation need the "
+        f"server, so run the project locally to use them ({readme}see the README</a>) "
+        "or read the <a href='../reports/reporte_final.html'>project report</a>."
+    )
     return f"""
 <div id="demo-banner" role="note">
-  <strong>Demo estática.</strong>
+  <span data-en="{en}"><strong>Demo estática.</strong>
   La versión completa en vivo ya no está disponible. Esta copia muestra el tablero,
   el mapa y el equipo con una instantánea de los datos (serie hasta el {snapshot}).
   El asistente de campañas con IA y la generación de flyers necesitan el servidor:
   para usarlos, ejecuta el proyecto en local
-  (<a href="{REPO_URL}#readme" target="_blank" rel="noopener">ver README</a>)
-  o lee el <a href="../reports/reporte_final.html">reporte del proyecto</a>.
+  ({readme}ver README</a>)
+  o lee el <a href="../reports/reporte_final_es.html">reporte del proyecto</a>.</span>
   <button type="button" aria-label="Cerrar aviso"
     onclick="this.parentNode.remove()">×</button>
 </div>

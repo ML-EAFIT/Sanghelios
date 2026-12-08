@@ -89,6 +89,15 @@ async def eda_report(request: Request):
     )
 
 
+@app.get("/sanghelios-informe-eda-es", response_class=HTMLResponse, name="eda_report_es")
+async def eda_report_es(request: Request):
+    """Versión en español del reporte del proyecto."""
+    return templates.TemplateResponse(
+        request=request,
+        name="eda_report_es.html",
+    )
+
+
 @app.get("/donation", response_class=HTMLResponse, name="donation")
 async def donation(request: Request):
     return templates.TemplateResponse(
