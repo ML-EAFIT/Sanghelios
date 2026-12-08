@@ -24,10 +24,14 @@ its promotional flyer, and displays it on the map.
 
 <div align="center">
 
-[![Live Demo](https://img.shields.io/badge/🌐_Try_the_demo-live-BF1212?style=for-the-badge)](https://main.jero98772.page/sanghelios/)
+[![Static Demo](https://img.shields.io/badge/🌐_Try_the_demo-static-BF1212?style=for-the-badge)](https://josgarciave.github.io/Sanghelios/demo/)
 &nbsp;
 [![Interactive Report](https://img.shields.io/badge/Interactive_Report-VIEW-007EC6?style=for-the-badge&logo=chartdotjs&logoColor=white)](https://josgarciave.github.io/Sanghelios/reports/reporte_final.html)
 [![YouTube Presentation](https://img.shields.io/badge/Watch_the_presentation-YouTube-1F2937?style=for-the-badge&logo=youtube&logoColor=FF0000)](https://www.youtube.com/watch?v=7mOG2cgMJ0c)
+
+<sub>The full live demo is no longer available. The static demo runs on GitHub Pages with a snapshot of the data:
+the dashboard, the map and the team page work, but the AI campaign assistant and flyer generation need the
+server, so run the project locally to use them.</sub>
 
 
 </div>
@@ -86,6 +90,7 @@ its promotional flyer, and displays it on the map.
 uv sync                                       # Install dependencies
 uv run python scripts/build_db_and_model.py   # One-time model and database setup
 uv run uvicorn src.app:app --port 8000         # http://localhost:8000
+uv run python scripts/build_static_demo.py     # Optional: rebuild the static demo in demo/
 ```
 
 Environment variables in `.env`: `GEMINI_API_KEY` is required for
