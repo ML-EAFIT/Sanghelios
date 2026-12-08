@@ -77,7 +77,7 @@ function proximoDia(dow) {          // dow: 6=sábado, 0=domingo
   d.setDate(d.getDate() + ((dow - d.getDay() + 7) % 7 || 7));
   return d;
 }
-const fmtDia = d => d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'short' });
+const fmtDia = d => d.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'short' });
 const iso = d => d.toISOString().slice(0, 10);
 
 /* Reconocimientos variados para que la charla se sienta natural. */

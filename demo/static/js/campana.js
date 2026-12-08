@@ -106,7 +106,7 @@ function runPipeline(p) {
       t2.remove();
       lastPlan = buildPlan(p);
       posterVariant = 0;
-      const f = lastPlan.dia.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
+      const f = lastPlan.dia.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' });
       botText('📍 <b>Agente Territorial:</b> recomiendo <b>' + lastPlan.zona.lugar + '</b> (' + lastPlan.zona.nombre + ') el <b>' + f + '</b>, ' + lastPlan.horario + '. Captación estimada: <b>' + lastPlan.udsTotal + ' unidades</b> (' + lastPlan.cobertura + '% de la meta).');
       const t3 = typingOn();
       setTimeout(() => {
@@ -156,7 +156,7 @@ function buildPlan(p) {
 /* ── "Agente de Marketing": textos por canal con tono según público ──
    PUNTO DE INTEGRACIÓN: reemplazar por llamada a LLM. */
 function buildMessages(plan) {
-  const f = plan.dia.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
+  const f = plan.dia.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' });
   const tipoTxt = plan.tipo === 'TODOS' ? 'todos los tipos de sangre' : 'sangre tipo ' + plan.tipo;
   const urgTag = plan.urgencia === 'alerta' ? '🚨 ALERTA ROJA · ' : '';
   const msgs = {};
@@ -208,7 +208,7 @@ function renderChatMessages(plan) {
    con la URL devuelta por el servicio de generación de imágenes. */
 function renderPoster(plan) {
   const th = POSTER_THEMES[posterVariant % POSTER_THEMES.length];
-  const f = plan.dia.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
+  const f = plan.dia.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' });
   const tipo = plan.tipo === 'TODOS' ? 'TODOS LOS TIPOS' : plan.tipo;
   const tagline = {
     universitarios: '30 minutos. 3 vidas. Tráete al combo.',

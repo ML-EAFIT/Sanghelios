@@ -284,7 +284,7 @@ async function _puntosDonacion() {
         const z = (typeof ZONAS !== 'undefined') ? ZONAS[toKey(c.comuna)] : null;
         if (z) {
           const f = new Date(c.fecha + 'T00:00:00')
-            .toLocaleDateString('es-CO', { weekday: 'short', day: 'numeric', month: 'short' });
+            .toLocaleDateString(LOCALE, { weekday: 'short', day: 'numeric', month: 'short' });
           const linea = `🩸 Campaña en ${z.nombre} — ${z.lugar} · ${f}`;
           if (!lineas.includes(linea)) lineas.push(linea);   // sin repetidos
         }

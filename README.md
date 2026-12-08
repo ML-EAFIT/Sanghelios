@@ -27,7 +27,6 @@ its promotional flyer, and displays it on the map.
 [![Static Demo](https://img.shields.io/badge/🌐_Try_the_demo-static-BF1212?style=for-the-badge)](https://josgarciave.github.io/Sanghelios/demo/)
 &nbsp;
 [![Interactive Report](https://img.shields.io/badge/Interactive_Report-VIEW-007EC6?style=for-the-badge&logo=chartdotjs&logoColor=white)](https://josgarciave.github.io/Sanghelios/reports/reporte_final.html)
-[![Reporte en español](https://img.shields.io/badge/Reporte-Espa%C3%B1ol-007EC6?style=for-the-badge&logo=chartdotjs&logoColor=white)](https://josgarciave.github.io/Sanghelios/reports/reporte_final_es.html)
 [![YouTube Presentation](https://img.shields.io/badge/Watch_the_presentation-YouTube-1F2937?style=for-the-badge&logo=youtube&logoColor=FF0000)](https://www.youtube.com/watch?v=7mOG2cgMJ0c)
 
 <sub>The full live demo is no longer available. The static demo runs on GitHub Pages with a snapshot of the data:

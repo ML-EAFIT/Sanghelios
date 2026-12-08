@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sanghelios · About</title>
 
+<!-- Idioma ES / EN: se carga primero para traducir la página mientras se arma -->
+<script src="static/js/i18n-en.js"></script>
+<script src="static/js/i18n.js"></script>
+
 <!-- Tipografía -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -132,20 +136,10 @@
   .datos-go { margin-left: auto; color: #BF1212; font-weight: 700; flex-shrink: 0; }
   @media (max-width: 860px) { .datos-grid { grid-template-columns: 1fr; } }
 
-  /* ── Selector de idioma ── */
-  .lang-switch { position: absolute; top: 96px; right: 24px; z-index: 2; display: inline-flex; padding: 3px;
-    background: #fff; border: 1px solid #e9e3d8; border-radius: 999px; }
-  .lang-switch button { border: 0; background: none; cursor: pointer; padding: 6px 13px; border-radius: 999px;
-    font: 600 12px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .06em; color: #6a635b;
-    transition: background .15s ease, color .15s ease; }
-  .lang-switch button:hover { color: #BF1212; }
-  .lang-switch button[aria-pressed="true"] { background: #BF1212; color: #fff; }
-
   .hub-foot { margin-top: 64px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: #b0a99e; }
 
   @media (max-width: 860px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 680px) { .hub { padding-top: 48px; } .hub-grid { grid-template-columns: 1fr; }
-    .lang-switch { position: static; margin: 0 auto 16px; } }
+  @media (max-width: 680px) { .hub { padding-top: 48px; } .hub-grid { grid-template-columns: 1fr; } }
 </style>
 
 <link rel="stylesheet" href="demo.css">
@@ -212,10 +206,6 @@
 <div class="view active" id="view-about">
   <div class="hub">
 
-    <div class="lang-switch" role="group" aria-label="Idioma / Language">
-      <button type="button" data-lang="es" aria-pressed="true">ES</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-    </div>
 
     <h1 class="logo-word" style="font-size: clamp(40px, 5.5vw, 64px);">
       <span class="lw-red">Sang</span><span>heli</span>
@@ -368,57 +358,6 @@
 <script src="static/js/screener.js"></script>
 <script src="static/js/image_generation.js"></script>
 
-
-<script>
-/* Selector ES / EN de la página About. El español es el contenido original;
-   el inglés vive en los atributos data-en. La elección se guarda en localStorage
-   y también se puede forzar con ?lang=en en la URL. */
-(function () {
-  var KEY = 'sanghelios-lang';
-  var NAV_EN = { 'Inicio': 'Home', 'Mapa 3D': '3D Map', 'Campañas': 'Campaigns',
-                 'Demo estática': 'System online', 'Demo estática': 'Static demo' };
-  var navNodes = [];
-  document.querySelectorAll('nav .tab-btn, nav .nav-status').forEach(function (el) {
-    el.childNodes.forEach(function (n) {
-      var t = n.nodeType === 3 ? n.textContent.trim() : '';
-      if (NAV_EN[t]) navNodes.push({ node: n, es: n.textContent, en: n.textContent.replace(t, NAV_EN[t]) });
-    });
-  });
-  var items = Array.prototype.map.call(document.querySelectorAll('[data-en]'), function (el) {
-    return { el: el, es: el.innerHTML, en: el.getAttribute('data-en') };
-  });
-  var links = Array.prototype.map.call(document.querySelectorAll('[data-en-href]'), function (el) {
-    return { el: el, es: el.getAttribute('href'), en: el.getAttribute('data-en-href') };
-  });
-  var labels = Array.prototype.map.call(document.querySelectorAll('.tm-link[aria-label]'), function (el) {
-    var es = el.getAttribute('aria-label');
-    var m = es.match(/^(LinkedIn|GitHub|Página web) de (.+)$/);
-    var what = m && (m[1] === 'Página web' ? 'website' : m[1]);
-    return { el: el, es: es, en: m ? m[2] + "'s " + what : es };
-  });
-
-  function setLang(lang) {
-    var en = lang === 'en';
-    items.forEach(function (i) { i.el.innerHTML = en ? i.en : i.es; });
-    navNodes.forEach(function (i) { i.node.textContent = en ? i.en : i.es; });
-    links.forEach(function (i) { i.el.setAttribute('href', en ? i.en : i.es); });
-    labels.forEach(function (i) { i.el.setAttribute('aria-label', en ? i.en : i.es); });
-    document.documentElement.lang = en ? 'en' : 'es';
-    document.querySelectorAll('.lang-switch button').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
-    });
-    try { localStorage.setItem(KEY, lang); } catch (e) { /* sin almacenamiento */ }
-  }
-
-  document.querySelectorAll('.lang-switch button').forEach(function (b) {
-    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
-  });
-  var q = new URLSearchParams(location.search).get('lang');
-  var saved = null;
-  try { saved = localStorage.getItem(KEY); } catch (e) { /* sin almacenamiento */ }
-  if ((q || saved) === 'en') setLang('en');
-})();
-</script>
 
 </body>
 </html>

@@ -98,8 +98,8 @@ function regenerateForScenario(params) {
 }
 
 /* Helpers de formato de fecha (es-CO) */
-const fmtDate = d => d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-const fmtShort = d => d.toLocaleDateString('es-CO', { day: 'numeric', month: 'short' });
+const fmtDate = d => d.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const fmtShort = d => d.toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' });
 
 /* ════════════════════════════════════════════════════════════
    INTEGRACIÓN CON EL BACKEND (BD del modelo)
